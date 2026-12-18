@@ -5,3 +5,5 @@ retype.json.local
 .retype/
 
 pnpm-lock.yaml
+.dust-bunny/
+.agents/teamwork/
