@@ -6,7 +6,7 @@ union = ( ax, bx ) ->
 intersection = curry ( ax, bx ) ->
   ( new Set ax ).intersection ( new Set bx )
 
-symmetricDifference = ( ax, bx ) ->  
+symmetricDifference = ( ax, bx ) ->
   ( new Set ax ).symmetricDifference ( new Set bx )
 
 difference = ( ax, bx ) ->

@@ -83,9 +83,9 @@ export default ->
       test "sync", ->
         f = sinon.fake.returns false
         t = sinon.fake.returns true
-        assert.equal true, do $.branch [[T, f], [F, t]]
-        assert.equal true, do $.branch [[F, t], [T, f]]
-        assert.equal false, do $.branch [[F, t], [F, f]]
+        assert.equal true, do $.branch [[ T, f ], [ F, t ]]
+        assert.equal true, do $.branch [[ F, t ], [ T, f ]]
+        assert.equal false, do $.branch [[ F, t ], [ F, f ]]
         assert.equal 2, f.callCount
         assert.equal true, t.notCalled
 
@@ -93,9 +93,9 @@ export default ->
       test "async", ->
         f = sinon.fake.returns false
         t = sinon.fake.returns true
-        assert.equal true, await do $.branch [[promised.T, f], [promised.F, t]]
-        assert.equal true, await do $.branch [[promised.F, t], [promised.T, f]]
-        assert.equal false, await do $.branch [[promised.F, t], [promised.F, f]]
+        assert.equal true, await do $.branch [[ promised.T, f ], [ promised.F, t ]]
+        assert.equal true, await do $.branch [[ promised.F, t ], [ promised.T, f ]]
+        assert.equal false, await do $.branch [[ promised.F, t ], [ promised.F, f ]]
         assert.equal 2, f.callCount
         assert.equal true, t.notCalled
 

@@ -13,12 +13,12 @@ export default ->
     test "timer", [
 
       await test "set", ->
-        new Promise (y, n) ->
+        new Promise ( y, n ) ->
           _.timer 100, y
           setTimeout n, 200
 
       await test "cancel", ->
-        new Promise (y, n) ->
+        new Promise ( y, n ) ->
           cancel = _.timer 100, n
           cancel()
           setTimeout y, 200
@@ -27,7 +27,7 @@ export default ->
 
     await test "sleep", ->
 
-      new Promise (y, n) ->
+      new Promise ( y, n ) ->
         setTimeout n, 200
         await _.sleep 100
         y()
@@ -35,7 +35,7 @@ export default ->
     await test "benchmark", ->
       # this can vary quite widely depending on the
       # number of other tests running
-      assert 500 > (await _.benchmark -> _.sleep 100)
+      assert 500 > ( await _.benchmark -> _.sleep 100 )
 
     test "milliseconds", ->
       assert.equal Number, _.milliseconds().constructor

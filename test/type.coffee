@@ -29,32 +29,32 @@ export default ->
 
         test "isType", ->
           assert $.isType B, b1
-          assert ! $.isType B, b2
-          assert ! $.isType b1, b2
-          assert ! $.isType A, b1
-          assert ! $.isType b1, B
-          assert ! $.isType C, b1
-          assert ! $.isType D, b1
+          assert !$.isType B, b2
+          assert !$.isType b1, b2
+          assert !$.isType A, b1
+          assert !$.isType b1, B
+          assert !$.isType C, b1
+          assert !$.isType D, b1
 
         test "isSynonymousType", ->
           assert $.isSynonymousType B, b1
           assert $.isSynonymousType B, b2
-          assert ! $.isSynonymousType A, b1
-          assert ! $.isSynonymousType b1, B
+          assert !$.isSynonymousType A, b1
+          assert !$.isSynonymousType b1, B
           assert $.isSynonymousType D, b1
 
 
         test "isKind", ->
           assert $.isKind B, b1
           assert $.isKind A, b1
-          assert ! $.isKind B, {}
+          assert !$.isKind B, {}
           assert $.isKind B, b2
           assert $.isKind A, b2
 
         test "isSynonymousKind", ->
           assert $.isSynonymousKind B, b1
           assert $.isSynonymousKind A, b1
-          assert ! $.isSynonymousKind B, {}
+          assert !$.isSynonymousKind B, {}
           assert $.isSynonymousKind B, b2
           assert $.isSynonymousKind A, b2
           assert $.isSynonymousKind C, b1
@@ -70,8 +70,8 @@ export default ->
 
       test "isNumber", ->
         assert $.isNumber 7
-        assert ! $.isNumber "7"
-        assert ! $.isNumber false
+        assert !$.isNumber "7"
+        assert !$.isNumber false
         assert $.isNumber.length == 1
 
       test "isBoolean", ->
@@ -79,7 +79,7 @@ export default ->
         assert !$.isBoolean 7
 
       test "isDate", ->
-        assert $.isDate (new Date)
+        assert $.isDate ( new Date )
         assert !$.isDate 7
 
       test "isRegExp", ->
@@ -91,7 +91,7 @@ export default ->
         assert !$.isString 7
 
       test "isBuffer", ->
-        assert $.isBuffer (Buffer.from "hello")
+        assert $.isBuffer ( Buffer.from "hello" )
 
       test "isFunction", ->
         assert $.isFunction ->
@@ -108,24 +108,24 @@ export default ->
 
       test "isNaN", ->
         assert $.isNaN NaN
-        assert ! $.isNaN 0
-        assert ! $.isNaN "foobar"
+        assert !$.isNaN 0
+        assert !$.isNaN "foobar"
 
       test "isFinite", ->
         assert $.isFinite 0
         assert $.isFinite 2e64
 
-        assert ! $.isFinite "0"
-        assert ! $.isFinite null
-        assert ! $.isFinite Infinity
-        assert ! $.isFinite NaN
-        assert ! $.isFinite -Infinity
+        assert !$.isFinite "0"
+        assert !$.isFinite null
+        assert !$.isFinite Infinity
+        assert !$.isFinite NaN
+        assert !$.isFinite -Infinity
 
       test "isInteger", ->
         assert $.isInteger 5
-        assert ! $.isInteger 3.5
-        assert ! $.isInteger "5"
-        assert ! $.isInteger NaN
+        assert !$.isInteger 3.5
+        assert !$.isInteger "5"
+        assert !$.isInteger NaN
 
       test "isDefined", ->
         assert $.isDefined {}

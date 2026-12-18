@@ -3,20 +3,20 @@ import {curry, flip, compose, partial, _, identity,
 import {equal} from "./value"
 import * as Se from "./set"
 
-nth = curry (i, ax) -> ax[i - 1]
+nth = curry ( i, ax ) -> ax[ i - 1 ]
 first  = nth 1
 second = nth 2
 third  = nth 3
 fourth = nth 4
 fifth  = nth 5
-last = ([rest..., last]) -> last
-rest = ([first, rest...]) -> rest
+last = ([ rest..., last ]) -> last
+rest = ([ first, rest... ]) -> rest
 
 # Array mutators
-push = curry (a, ax) -> ax.push a; ax
+push = curry ( a, ax ) -> ax.push a; ax
 pop = detach Array::pop
 shift = detach Array::shift
-unshift = curry (a, ax) -> ax.unshift a; ax
+unshift = curry ( a, ax ) -> ax.unshift a; ax
 enqueue = unshift
 dequeue = pop
 
@@ -26,32 +26,32 @@ poke = ( a, ax ) -> ax[ ax.length - 1 ] = a
 
 # true splice without weird insertion option
 # or compose-breaking return value
-splice = curry (i, n, ax) ->
+splice = curry ( i, n, ax ) ->
   ax.splice i, n
   ax
 
-insert = curry (i, a, ax) ->
+insert = curry ( i, a, ax ) ->
   ax.splice i, 0, a
   ax
 
-remove = curry (a, ax) ->
-  (ax.splice i, 1) if (i = ax.indexOf( a )) != -1
+remove = curry ( a, ax ) ->
+  ( ax.splice i, 1 ) if ( i = ax.indexOf( a )) != -1
   ax
 
 cat = detach Array::concat
 
-slice = curry (i, j, ax) -> ax[i...j]
+slice = curry ( i, j, ax ) -> ax[ i...j ]
 
-fill = curry (a, ax) -> ax.fill a
+fill = curry ( a, ax ) -> ax.fill a
 
-range = curry (start, finish) -> [start..finish]
+range = curry ( start, finish ) -> [ start..finish ]
 
 {random, round} = Math
-pluck = (ax) -> ax[(round random() * (ax.length - 1))]
+pluck = ( ax ) -> ax[( round random() * ( ax.length - 1 ))]
 
-pair = curry (a, b) -> [a, b]
+pair = curry ( a, b ) -> [ a, b ]
 
-sort = curry (f, ax) -> ax.toSorted f, ax
+sort = curry ( f, ax ) -> ax.toSorted f, ax
 
 compact = curry ( ax ) -> ax.filter ( a ) -> a?
 
@@ -62,13 +62,13 @@ compact = curry ( ax ) -> ax.filter ( a ) -> a?
 shuffle = ( ax ) ->
   bx = [ ax... ]
   i = bx.length
-  unless i <= 1
+  if !( i <= 1 )
     while --i > 0
       # the distinguishing characteristic of fisher-yates is that the random
       # value generated is bounded by the iterator index (Math.random() * i)
       # instead of the size of the array (Math.random() * bx.length)
-      j = floor random() * (i + 1)
-      [bx[i], bx[j]] = [bx[j], bx[i]]
+      j = floor random() * ( i + 1 )
+      [ bx[ i ], bx[ j ]] = [ bx[ j ], bx[ i ]]
     if equal ax, bx then shuffle ax else bx
   else
     bx

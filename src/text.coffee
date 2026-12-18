@@ -2,10 +2,10 @@ import {curry, pipe, detach} from "./function"
 import { isString, isNumber, isBigInt } from "./type"
 import {isEmpty} from "./value"
 
-toString = (x) -> x.toString()
+toString = ( x ) -> x.toString()
 
-toBase = curry (radix, number) ->
-  if (isNumber radix) && ((isNumber number) || isBigInt number)
+toBase = curry ( radix, number ) ->
+  if ( isNumber radix ) && (( isNumber number ) || isBigInt number )
     if 2 <= radix <= 36
       number.toString radix
     else
@@ -13,15 +13,15 @@ toBase = curry (radix, number) ->
   else
     throw new TypeError "toBase: arguments must be numbers"
 
-fromBase = curry (radix, string) -> Number.parseInt string, radix
+fromBase = curry ( radix, string ) -> Number.parseInt string, radix
 
-parseNumber = (string) -> Number.parseFloat string
+parseNumber = ( string ) -> Number.parseFloat string
 
-match = curry (pattern, string) -> string.match pattern
+match = curry ( pattern, string ) -> string.match pattern
 
-isMatch = curry (pattern, string) -> pattern.test string
+isMatch = curry ( pattern, string ) -> pattern.test string
 
-replace = curry (pattern, replacement, string) ->
+replace = curry ( pattern, replacement, string ) ->
   string.replace pattern, replacement
 
 toUpperCase = toUpper = detach String::toUpperCase
@@ -34,17 +34,17 @@ trimStart = detach String::trimStart
 
 trimEnd = detach String::trimEnd
 
-collapse = (s) -> replace /\s+/g, " ", trim s
+collapse = ( s ) -> replace /\s+/g, " ", trim s
 
 # adapted from https://github.com/VitorLuizC/normalize-text
-normalize = (string) ->
+normalize = ( string ) ->
   string
   .normalize "NFKD"
   .replace /[\u0300-\u036F]/g, ""
 
 uncase = pipe [
-  replace /^[A-Z]/g, (c) -> c.toLowerCase()
-  replace /[A-Z]/g, (c) -> " #{c.toLowerCase()}"
+  replace /^[A-Z]/g, ( c ) -> c.toLowerCase()
+  replace /[A-Z]/g, ( c ) -> " #{c.toLowerCase()}"
   replace /[_-]/g, " "
 ]
 
@@ -67,34 +67,34 @@ camelCase = pipe [
 dashed = dashes = dash = hyphenate = pipe [
   uncase
   gloss
-  replace /\s/g, (s) -> "-"
+  replace /\s/g, ( s ) -> "-"
 ]
 
 underscored = underscores = underscore = snakeCase = pipe [
   uncase
   gloss
-  replace /\s/g, (s) -> "_"
+  replace /\s/g, ( s ) -> "_"
 ]
 
-capitalize = (string) -> (toUpperCase string[0]) + string[1..]
+capitalize = ( string ) -> ( toUpperCase string[ 0 ]) + string[ 1.. ]
 
 titleCase = replace /\b\w/g, toUpperCase
 
-startsWith = curry (target, string) -> string.startsWith target
+startsWith = curry ( target, string ) -> string.startsWith target
 
-endsWith = curry (target, string) -> string.endsWith target
+endsWith = curry ( target, string ) -> string.endsWith target
 
-padEnd = curry (n, padding, string) -> string.padEnd n, padding
+padEnd = curry ( n, padding, string ) -> string.padEnd n, padding
 
-padStart = curry (n, padding, string) -> string.padStart n, padding
+padStart = curry ( n, padding, string ) -> string.padStart n, padding
 
-pad = curry (n, padding, string) ->
+pad = curry ( n, padding, string ) ->
   padStart n, padding,
-    padEnd (Math.ceil (n - string.length)/2) + string.length, padding, string
+    padEnd ( Math.ceil ( n - string.length )/2 ) + string.length, padding, string
 
-repeat = curry (n, string) -> string.repeat n
+repeat = curry ( n, string ) -> string.repeat n
 
-enclose = curry (delimiter, string) ->
+enclose = curry ( delimiter, string ) ->
   do ({start, end} = {}) ->
     if delimiter.length > 1
       [ start, end ] = delimiter
@@ -102,26 +102,26 @@ enclose = curry (delimiter, string) ->
       start = end = delimiter
     start + string + end
 
-quote = dquote = enclose '"'
+quote = dquote = enclose "\""
 
 squote = enclose "'"
 
-truncate = curry (n, string) -> string[0...n]
+truncate = curry ( n, string ) -> string[ 0...n ]
 
-elide = curry (n, end, string) ->
+elide = curry ( n, end, string ) ->
   if string.length > n
     replace /\W+\w*$/, end, truncate n - end.length + 1, string
   else
     string
 
-split = curry (re, s) -> s.split re
+split = curry ( re, s ) -> s.split re
 
 w = words = pipe [
   trim
   split /\s+/
 ]
 
-isBlank = (s) -> (isString s) && (isEmpty s)
+isBlank = ( s ) -> ( isString s ) && ( isEmpty s )
 
 interpolate = curry ( template, context ) ->
   parameters = Object.keys context

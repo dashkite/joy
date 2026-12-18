@@ -9,7 +9,7 @@ import {promise, resolve, reject, all, any, race, map} from "../src/promise"
 export default -> print await test "promise", [
 
   test "promise", ->
-    assert.equal true, (promise ->).then?
+    assert.equal true, ( promise -> ).then?
 
   test "resolve", ->
     assert.equal true, await resolve true
@@ -52,7 +52,7 @@ export default -> print await test "promise", [
 
   test "map", ->
     assert.deepEqual [ true, undefined ],
-      (await map [
+      ( await map [
         resolve true
         reject false
       ]).map get "value"

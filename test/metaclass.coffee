@@ -20,13 +20,13 @@ export default ->
       assert.equal r.x, "bar"
 
     test "setter", ->
-      f = x.setter "x", (z) -> @_x = z
+      f = x.setter "x", ( z ) -> @_x = z
       f r = {}
       r.x = "bar"
       assert.equal r._x, "bar"
 
     test "method", ->
-      f = x.method "x", (z) -> @_x = z
+      f = x.method "x", ( z ) -> @_x = z
       f r = {}
       r.x "bar"
       assert.equal r._x, "bar"
@@ -42,20 +42,20 @@ export default ->
       assert.equal r.x, "bar"
 
     test "setters", ->
-      f = x.setters x: (z) -> @_x = z
+      f = x.setters x: ( z ) -> @_x = z
       f r = {}
       r.x = "bar"
       assert.equal r._x, "bar"
 
     test "methods", ->
-      f = x.methods x: (z) -> @_x = z
+      f = x.methods x: ( z ) -> @_x = z
       f r = {}
       r.x "bar"
       assert.equal r._x, "bar"
 
     test "mixin", ->
       x.mixin r = {}, [
-        x.methods x: (z) -> @_x = z
+        x.methods x: ( z ) -> @_x = z
       ]
       r.x "bar"
       assert.equal r._x, "bar"

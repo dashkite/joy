@@ -31,17 +31,17 @@ export default ->
         name: "fib"
         description: "Fibonacci sequence"
 
-      generic fib, (gte 1), (n) -> (fib n - 1) + (fib n - 2)
-      generic fib, (eq 1), -> 1
-      generic fib, (eq 2), -> 1
+      generic fib, ( gte 1 ), ( n ) -> ( fib n - 1 ) + ( fib n - 2 )
+      generic fib, ( eq 1 ), -> 1
+      generic fib, ( eq 2 ), -> 1
 
       [
 
         test "matches simple predicates", ->
-          assert (fib 5) == 5
+          assert ( fib 5 ) == 5
 
         test "throws with name/arguments on type error", ->
-          assert.throws (-> fib 0),
+          assert.throws ( -> fib 0 ),
             message: "fib: invalid arguments."
             arguments: [ 0 ]
 
@@ -56,34 +56,34 @@ export default ->
       b = new B
 
       foo = generic()
-      generic foo, (isKind A), -> "foo: A"
-      generic foo, (isType B), -> "foo: B"
-      generic foo, (isKind A), (isKind B), -> "foo: A + B"
-      generic foo, (isKind B), (isKind A), -> "foo: B + A"
-      generic foo, (eq a), (eq b), -> "foo: a + b"
+      generic foo, ( isKind A ), -> "foo: A"
+      generic foo, ( isType B ), -> "foo: B"
+      generic foo, ( isKind A ), ( isKind B ), -> "foo: A + B"
+      generic foo, ( isKind B ), ( isKind A ), -> "foo: B + A"
+      generic foo, ( eq a ), ( eq b ), -> "foo: a + b"
 
-      assert (foo b) == "foo: B"
-      assert (foo a, b) == "foo: a + b"
-      assert (foo b, a) == "foo: B + A"
+      assert ( foo b ) == "foo: B"
+      assert ( foo a, b ) == "foo: a + b"
+      assert ( foo b, a ) == "foo: B + A"
       assert.throws ->
         foo b, a, b
 
     test "Variadic arguments", ->
 
       bar = generic()
-      generic bar, String, (-> true), (x, a...) -> a[0]
-      generic bar, Number, (-> true), (x, a...) -> x
+      generic bar, String, ( -> true ), ( x, a... ) -> a[ 0 ]
+      generic bar, Number, ( -> true ), ( x, a... ) -> x
 
-      assert (bar "foo", 1, 2, 3) == 1
+      assert ( bar "foo", 1, 2, 3 ) == 1
 
     test "Predicate functions", ->
 
       baz = generic()
-      generic baz, ((x) -> x != 7), -> false
-      generic baz, ((x) -> x == 7), (x) -> true
+      generic baz, (( x ) -> x != 7 ), -> false
+      generic baz, (( x ) -> x == 7 ), ( x ) -> true
 
-      assert (baz 7)
-      assert !(baz 6)
+      assert ( baz 7 )
+      assert !( baz 6 )
 
     test "Generics are functions", ->
       assert isFunction generic()
@@ -92,10 +92,10 @@ export default ->
 
       foo = generic()
 
-      generic foo, isNumber, (x) -> x + x
-      generic foo, isString, (x) -> false
+      generic foo, isNumber, ( x ) -> x + x
+      generic foo, isString, ( x ) -> false
 
       f = Generic.lookup foo, [ 7 ]
-      assert (f 7) == 14
+      assert ( f 7 ) == 14
 
   ]

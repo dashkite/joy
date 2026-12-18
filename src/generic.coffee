@@ -7,22 +7,22 @@ import {
 
 class GenericFunction
 
-  @create: (options = {}) -> new @ options
+  @create: ( options = {}) -> new @ options
 
   constructor: ({@name, @description, @default}) ->
     @name ?= "anonymous-generic"
     @entries = []
-    @default ?= (args...) =>
+    @default ?= ( args... ) =>
       error = new TypeError "#{@name}: invalid arguments."
       error.arguments = args
       throw error
 
-  define: (terms..., f) -> @entries.unshift [terms, f] ; @
+  define: ( terms..., f ) -> @entries.unshift [ terms, f ] ; @
 
-  lookup: (args) ->
+  lookup: ( args ) ->
 
     # go through each definition in our lookup 'table'
-    for [terms, f] in @entries
+    for [ terms, f ] in @entries
 
       # there must be at least one argument per term
       # (variadic terms can consume multiple arguments,
@@ -41,20 +41,20 @@ class GenericFunction
 
         # if there's no corresponding term, we have leftover
         # arguments with no term to consume them, so move on
-        if !(term = terms[i])?
+        if !( term = terms[ i ])?
           match = false
           break
 
         # if the term may be variadic (indicated by taking 0 arguments)
         # and this is the last available term
         # try the term with the remaining arguments
-        if (terms.length == i + 1) && term.length == 0
-          match = term args[i..]...
+        if ( terms.length == i + 1 ) && term.length == 0
+          match = term args[ i.. ]...
           break
 
         # otherwise, we have the default case, where we try to match
         # the next argument with the next term
-        break if !(match = term args[i++])
+        break if !( match = term args[ i++ ])
 
       # if we ended up with a match, just return the corresponding fn
       return f if match
@@ -62,19 +62,19 @@ class GenericFunction
     # if exit the loop without returning a match, return the default
     @default
 
-  dispatch: (args) ->
+  dispatch: ( args ) ->
     f = @lookup args
     f args...
 
-lookup = ({_}, args) -> _.lookup args
-define = ({_}, args...) -> _.define args...
-create = (options) ->
-  f = (args...) -> f._.dispatch args
+lookup = ({_}, args ) -> _.lookup args
+define = ({_}, args... ) -> _.define args...
+create = ( options ) ->
+  f = ( args... ) -> f._.dispatch args
   f._ = GenericFunction.create options
   f
 
-isGeneric = (f) ->
-  (isFunction f) && (f._?) && (isKind GenericFunction, f._)
+isGeneric = ( f ) ->
+  ( isFunction f ) && ( f._? ) && ( isKind GenericFunction, f._ )
 
 generic = create
   name: "generic"
@@ -84,10 +84,10 @@ define generic, create
 
 define generic, isObject, create
 
-define generic, isString, isObject, (name, description) ->
+define generic, isString, isObject, ( name, description ) ->
   create {description..., name}
 
-define generic, isGeneric, (-> true), (f, ax...) -> define f, ax...
+define generic, isGeneric, ( -> true ), ( f, ax... ) -> define f, ax...
 
 Generic = {create, define, lookup}
 

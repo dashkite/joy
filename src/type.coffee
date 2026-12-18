@@ -1,25 +1,25 @@
 import { curry, wrap } from "./function"
 import { any } from "./predicate"
 
-prototype = (value) -> if value? then Object.getPrototypeOf value
+prototype = ( value ) -> if value? then Object.getPrototypeOf value
 
-isPrototype = curry (p, value) -> p? && p == prototype value
+isPrototype = curry ( p, value ) -> p? && p == prototype value
 
-isType = curry (type, value) -> isPrototype type?.prototype, value
+isType = curry ( type, value ) -> isPrototype type?.prototype, value
 
-isSynonymousType = curry (type, value) ->
+isSynonymousType = curry ( type, value ) ->
   type?.name == value.constructor.name
 
-isKind = curry (type, value) ->
+isKind = curry ( type, value ) ->
   ( isType type, value ) || do ->
     try
       value instanceof type
     catch
       false
 
-isSynonymousKind = curry (type, value) ->
-  value? && ((isSynonymousType type, value) ||
-    (isSynonymousKind type, (prototype value)))
+isSynonymousKind = curry ( type, value ) ->
+  value? && (( isSynonymousType type, value ) ||
+    ( isSynonymousKind type, ( prototype value )))
 
 isDerivedFrom = curry ( K, T ) -> isKind K, T::
 
@@ -64,9 +64,9 @@ isError = isKind Error
 
 isURL = isType URL
 
-isNotNullish = (x) -> x?
+isNotNullish = ( x ) -> x?
 
-isNullish = (x) -> !x?
+isNullish = ( x ) -> !x?
 
 isNull = ( x ) -> x == null
 
@@ -78,11 +78,11 @@ isUndefined = ( x ) -> x == undefined
 
 #--------------------------------------------------------------
 
-GeneratorFunction = (-> yield null).constructor
+GeneratorFunction = ( -> yield null ).constructor
 
 isGeneratorFunction = isType GeneratorFunction
 
-AsyncGeneratorFunction = (-> yield await null).constructor
+AsyncGeneratorFunction = ( -> yield await null ).constructor
 
 isAsyncGeneratorFunction = isType AsyncGeneratorFunction
 
@@ -94,20 +94,20 @@ isPromise = isKind Promise
 
 isThenable = ( x ) -> x?.then?
 
-isAsyncFunction = isType (-> await null).constructor
+isAsyncFunction = isType ( -> await null ).constructor
 
 isFunction = isKind Function
 
-instanceOf = curry (t, x) -> x instanceof t
+instanceOf = curry ( t, x ) -> x instanceof t
 
 Type =
-  create: (type) -> new type
-  define: (parent = Object) -> class extends parent
+  create: ( type ) -> new type
+  define: ( parent = Object ) -> class extends parent
 
 if Buffer?
   isBuffer = isType Buffer
 else
-  isBuffer = (x) -> false
+  isBuffer = ( x ) -> false
 
 isArrayBuffer = isType ArrayBuffer
 isDataView = isType DataView
@@ -115,10 +115,10 @@ isTypedArray = isKind prototype Uint8Array
 
 isIterator = ( value ) -> value?.next? && isIterable value
 
-isIterable = ( value ) -> 
+isIterable = ( value ) ->
   ( value? ) && isFunction value[ Symbol.iterator ]
 
-isReactive = ( value ) -> 
+isReactive = ( value ) ->
   ( value? ) && isFunction value[ Symbol.asyncIterator ]
 
 isReagent = isReactive

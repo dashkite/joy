@@ -10,7 +10,7 @@ export default ->
   print await test "text helpers", [
 
     test "toString", ->
-      assert ($.toString 1) == Number(1).toString()
+      assert ( $.toString 1 ) == Number(1).toString()
 
     test "toBase", ->
       assert.equal "101", $.toBase 2, 5
@@ -26,10 +26,10 @@ export default ->
       assert.equal 3.14159, $.parseNumber " 3.14159 "
 
     test "toUpperCase", ->
-      assert ($.toUpperCase "hello, world!") == "HELLO, WORLD!"
+      assert ( $.toUpperCase "hello, world!" ) == "HELLO, WORLD!"
 
     test "toLowerCase", ->
-      assert ($.toLowerCase "Hello, World!") == "hello, world!"
+      assert ( $.toLowerCase "Hello, World!" ) == "hello, world!"
 
     test "collapse", ->
       assert.equal "What exactly is it?",
@@ -50,8 +50,8 @@ export default ->
         $.gloss "Olá\r\n  como  está a   senhorita?"
 
     test "normalize", ->
-      verify = (s1, s2) ->
-        assert.equal ($.normalize s1), ($.normalize s2)
+      verify = ( s1, s2 ) ->
+        assert.equal ( $.normalize s1 ), ( $.normalize s2 )
 
       verify "\u00F1", "\u006E\u0303"
       verify "\u00F1", "\u006E\u0303"
@@ -86,11 +86,11 @@ export default ->
 
     test "startsWith", ->
       assert $.startsWith "foo", "foo bar"
-      assert ! $.startsWith "bar", "foo bar"
+      assert !$.startsWith "bar", "foo bar"
 
     test "endsWith", ->
       assert $.endsWith "bar", "foo bar"
-      assert ! $.endsWith "foo", "foo bar"
+      assert !$.endsWith "foo", "foo bar"
 
     test "pad", ->
       assert.equal ".foo bar..", $.pad 10, ".", "foo bar"
@@ -109,7 +109,7 @@ export default ->
       assert.equal "[ foo bar ]", $.enclose [ "[ ", " ]" ], "foo bar"
 
     test "quote / squote", ->
-      assert.equal '"foo bar"', $.quote "foo bar"
+      assert.equal "\"foo bar\"", $.quote "foo bar"
       assert.equal "'foo bar'", $.squote "foo bar"
 
     test "repeat", ->
@@ -125,12 +125,12 @@ export default ->
           $.elide 24, "...", "This is simply too much!"
 
       test "elide the last word", ->
-        for n in [21..23]
+        for n in [ 21..23 ]
           assert.equal "This is simply too...",
             $.elide n, "...", "This is simply too much!"
 
       test "elide the last two words", ->
-        for n in [17..20]
+        for n in [ 17..20 ]
           assert.equal "This is simply...",
             $.elide n, "...", "This is simply too much!"
 
@@ -139,26 +139,26 @@ export default ->
     ]
 
     test "split", ->
-      assert.deepEqual ($.split ", ", "Hello, World!"), ["Hello", "World!"]
+      assert.deepEqual ( $.split ", ", "Hello, World!" ), [ "Hello", "World!" ]
 
-    test "words", -> assert ($.words "one two three").length == 3
+    test "words", -> assert ( $.words "one two three" ).length == 3
 
     test "isBlank", ->
       assert $.isBlank ""
       assert !$.isBlank " "
 
     test "match", ->
-      assert.equal "foo", ( $.match /foo/, "foobar" )[0]
+      assert.equal "foo", ( $.match /foo/, "foobar" )[ 0 ]
 
     test "isMatch", ->
-      assert ($.isMatch /foo/, "foobar")
+      assert ( $.isMatch /foo/, "foobar" )
 
     test "replace", ->
-      assert ($.replace /bar/, "baz", "foobar") == "foobaz"
+      assert ( $.replace /bar/, "baz", "foobar" ) == "foobaz"
 
     test "interpolate", ->
-      assert.equal "foo baz bar faux", 
-        $.interpolate "foo ${ foo } bar ${ bar }", 
+      assert.equal "foo baz bar faux",
+        $.interpolate "foo ${ foo } bar ${ bar }",
           foo: "baz", bar: "faux"
 
 

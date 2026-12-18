@@ -10,7 +10,7 @@ pairs = ( x ) -> [ k, v ] for k, v of x
 
 get = curry ( key, object ) -> object[ key ]
 
-getx = curry 
+getx = curry
 
 set = curry ( key, value, object ) ->
   object[ key ] = value
@@ -37,8 +37,8 @@ assign = ( target, source ) -> Object.assign target, source
 merge = ( target, source ) -> Object.assign {}, target, source
 
 query = curry ( example, target ) ->
-  if (isObject example) && (isObject target)
-    for k, v of example when !query v, target[k]
+  if ( isObject example ) && ( isObject target )
+    for k, v of example when !query v, target[ k ]
       return false
     true
   else
@@ -52,7 +52,7 @@ collapse = curry ({ prefix, delimiter }, object ) ->
   for key, value of object
     qkey = if prefix? then "#{ prefix }#{ delimiter }#{ key }" else key
     if isObject value
-      Object.assign result, 
+      Object.assign result,
         collapse { prefix: qkey, delimiter }, value
     else
       result[ qkey ] = value

@@ -1,11 +1,11 @@
 import {curry} from "./function"
 
-timer = curry (interval, action) ->
+timer = curry ( interval, action ) ->
   id = setTimeout(action, interval)
   -> clearTimeout( id )
 
-sleep = (interval) ->
-  new Promise (resolve) -> setTimeout resolve, interval
+sleep = ( interval ) ->
+  new Promise ( resolve ) -> setTimeout resolve, interval
 
 milliseconds =
   if performance?
@@ -22,7 +22,7 @@ measure = ( name, task ) ->
     performance.mark "#{ name }-start"
     finish = ->
       performance.mark "#{ name }-finish"
-      measure = performance.measure "#{ name }", 
+      measure = performance.measure "#{ name }",
         "#{ name }-start", "#{ name }-finish"
       measure
     result = task()
@@ -62,7 +62,7 @@ expect = ->
     result = false
 
     new Promise ( resolve ) ->
-      ( await sleep 1) while !done()
+      ( await sleep 1 ) while !done()
       resolve result
 
 export {
